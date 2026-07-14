@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIEcogaurd - Forest Theme Preview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Forest Theme Variables */
+        :root {
+            --forest-green: #2d5016;
+            --forest-green-light: #4a7c59;
+            --forest-green-dark: #1a3d0f;
+            --moss-green: #8fbc8f;
+            --leaf-green: #90ee90;
+            --bark-brown: #8b4513;
+            --earth-brown: #654321;
+            --sky-blue: #87ceeb;
+            --cloud-white: #f8f9fa;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --shadow-strong: 0 16px 64px rgba(0, 0, 0, 0.2);
+            --shadow-glow: 0 0 20px rgba(143, 188, 143, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a3d0f 0%, #2d5016 25%, #4a7c59 50%, #8fbc8f 75%, #90ee90 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .main-bg {
+            min-height: 100vh;
+            position: relative;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(143, 188, 143, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(144, 238, 144, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(45, 80, 22, 0.2) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(26, 61, 15, 0.1) 0%, rgba(45, 80, 22, 0.1) 50%, rgba(74, 124, 89, 0.1) 100%);
+            animation: forestBreath 8s ease-in-out infinite;
+        }
+
+        @keyframes forestBreath {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px 60px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 48px;
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .header-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 16px;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+            animation: iconFloat 3s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .header-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .dashboard-title {
+            background: linear-gradient(135deg, #90ee90, #8fbc8f, #4a7c59);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            font-weight: 800;
+            font-size: 48px;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+            animation: titleGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .dashboard-subtitle {
+            color: var(--cloud-white);
+            font-size: 18px;
+            font-weight: 400;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            opacity: 0.9;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: var(--shadow-soft);
+            padding: 32px;
+            margin-bottom: 24px;
+            min-width: 350px;
+            max-width: 600px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-strong), var(--shadow-glow);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .row-cards {
+            display: flex;
+            flex-direction: row;
+            gap: 32px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: white;
+            margin: 8px;
+        }
+
+        .btn-upload {
+            background: linear-gradient(135deg, #4a7c59, #8fbc8f);
+            box-shadow: 0 4px 15px rgba(74, 124, 89, 0.4);
+        }
+
+        .btn-analyze {
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            box-shadow: 0 4px 15px rgba(45, 80, 22, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .stats-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 24px;
+            margin: 8px;
+            min-width: 180px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 16px 64px rgba(0, 0, 0, 0.2), 0 0 20px rgba(143, 188, 143, 0.3);
+        }
+
+        .stats-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .stats-title {
+            font-size: 16px;
+            color: #f8f9fa;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .stats-value {
+            font-size: 28px;
+            background: linear-gradient(135deg, #90ee90, #8fbc8f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .dashboard-footer {
+            text-align: center;
+            margin-top: 48px;
+            color: var(--cloud-white);
+            font-weight: 500;
+            letter-spacing: 1px;
+            font-size: 16px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-accent {
+            background: linear-gradient(135deg, #90ee90, #8fbc8f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-bg">
+        <div class="container">
+            <header class="dashboard-header">
+                <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Wildlife" class="header-icon">
+                <h1 class="dashboard-title">Wildlife Monitoring Dashboard</h1>
+                <span class="dashboard-subtitle">AI-powered real-time wildlife & threat analytics</span>
+            </header>
+
+            <div class="row-cards">
+                <div class="card">
+                    <h3 style="color: #90ee90; text-align: center; margin-bottom: 20px;">🌿 Live Detection</h3>
+                    <p style="color: #f8f9fa; text-align: center;">Real-time AI-powered wildlife detection and monitoring system</p>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="btn btn-upload">Start Live Detection</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: #90ee90; text-align: center; margin-bottom: 20px;">🗺️ Wildlife Map</h3>
+                    <p style="color: #f8f9fa; text-align: center;">Interactive map showing wildlife activity and locations</p>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="btn btn-analyze">View Map</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row-cards">
+                <div class="stats-card">
+                    <div class="stats-icon">📊</div>
+                    <div class="stats-title">Total Events</div>
+                    <div class="stats-value">156</div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon">🦌</div>
+                    <div class="stats-title">Animals</div>
+                    <div class="stats-value">89</div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon">⚠️</div>
+                    <div class="stats-title">Poacher/Threat</div>
+                    <div class="stats-value">12</div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon">🦿</div>
+                    <div class="stats-title">Possible Limping</div>
+                    <div class="stats-value">5</div>
+                </div>
+            </div>
+
+            <div class="row-cards">
+                <div class="card">
+                    <h3 style="color: #90ee90; text-align: center; margin-bottom: 20px;">📊 Analytics</h3>
+                    <p style="color: #f8f9fa; text-align: center;">Advanced analytics and reporting for wildlife conservation</p>
+                </div>
+                <div class="card">
+                    <h3 style="color: #90ee90; text-align: center; margin-bottom: 20px;">🎬 Video Upload</h3>
+                    <p style="color: #f8f9fa; text-align: center;">Upload and analyze video files for wildlife detection</p>
+                </div>
+            </div>
+
+            <footer class="dashboard-footer">
+                Made with <span class="footer-accent">AI</span> for Conservation
+            </footer>
+        </div>
+    </div>
+</body>
+</html> 

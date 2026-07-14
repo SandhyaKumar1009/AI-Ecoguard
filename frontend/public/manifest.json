@@ -1,0 +1,30 @@
+{
+  "short_name": "AI EcoGuard",
+  "name": "AI EcoGuard - Wildlife Monitoring Dashboard",
+  "description": "AI-powered real-time wildlife monitoring and poacher detection system",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#387F39",
+  "background_color": "#F6E96B",
+  "orientation": "portrait-primary",
+  "categories": ["environment", "science", "utilities"],
+  "lang": "en",
+  "dir": "ltr"
+}
